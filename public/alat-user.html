@@ -1,0 +1,280 @@
+<!-- public/alat-user.html -->
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Alat</title>
+    <style>
+        :root {
+            --primary-color: #485C91;
+            --danger-color: #dc3545;
+            --light-color: #ffffff;
+            --dark-color: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: var(--dark-color);
+        }
+
+        .navbar {
+            background: white;
+            padding: 16px 32px;
+            min-height: 70px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            background-color: var(--primary-color);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .brand-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark-color);
+            padding: 10px 18px;
+            border-radius: 6px;
+            transition: 0.3s ease;
+        }
+
+        .nav-menu a.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            background-color: var(--primary-color);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .user-name {
+            font-weight: bold;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        th {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo">AP</span>
+            <span class="brand-name">Aplikasi Laboratorium</span>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="user-dashboard.html">Generate API Key</a></li>
+            <li><a href="alat-user.html" class="active">Data Alat</a></li>
+            <li><a href="bahan-user.html">Data Bahan</a></li>
+        </ul>
+        <div class="nav-user">
+            <span class="user-avatar">U</span>
+            <span class="user-name">User</span>
+            <button class="btn btn-danger" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <div class="container">
+        <h2>🧪 Data Alat Laboratorium</h2>
+        <input type="text" id="apiKey" placeholder="Masukkan API Key" />
+        <button class="btn" onclick="loadData()">Tampilkan Data</button>
+        <div id="result" class="error"></div>
+    </div>
+
+    <script>
+        function logout() {
+            localStorage.removeItem('role');
+            window.location.href = 'login-user.html';
+        }
+
+        async function loadData() {
+            const apiKey = document.getElementById('apiKey').value.trim();
+            const resultDiv = document.getElementById('result');
+
+            if (!apiKey) {
+                resultDiv.textContent = 'Masukkan API Key!';
+                resultDiv.className = 'error';
+                return;
+            }
+
+            try {
+                const res = await fetch('http://localhost:3000/api/alat', {
+                    headers: { 'x-api-key': apiKey }
+                });
+
+                if (!res.ok) {
+                    const error = await res.json();
+                    resultDiv.textContent = error.error || 'API Key tidak valid';
+                    resultDiv.className = 'error';
+                    return;
+                }
+
+                const data = await res.json();
+
+                if (data.length === 0) {
+                    resultDiv.innerHTML = '<p>Tidak ada data alat.</p>';
+                    resultDiv.className = '';
+                    return;
+                }
+
+                let html = `
+          <table>
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Jumlah</th>
+                <th>Tgl Kalibrasi</th>
+                <th>Masa Kalibrasi</th>
+                <th>Kondisi</th>
+              </tr>
+            </thead>
+            <tbody>
+        `;
+
+                data.forEach(item => {
+                    const tglKalibrasi = item.tanggal_kalibrasi
+                        ? item.tanggal_kalibrasi.split('T')[0]
+                        : '-';
+                    const masaKalibrasi = item.masa_kalibrasi
+                        ? item.masa_kalibrasi + ' hari'
+                        : '-';
+
+                    html += `
+            <tr>
+              <td>${item.nama}</td>
+              <td>${item.jumlah}</td>
+              <td>${tglKalibrasi}</td>
+              <td>${masaKalibrasi}</td>
+              <td>${item.kondisi}</td>
+            </tr>
+          `;
+                });
+
+                html += `
+            </tbody>
+          </table>
+        `;
+                resultDiv.innerHTML = html;
+                resultDiv.className = '';
+            } catch (err) {
+                resultDiv.textContent = 'Error koneksi: ' + err.message;
+                resultDiv.className = 'error';
+            }
+        }
+    </script>
+</body>
+
+</html>

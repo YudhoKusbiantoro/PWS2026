@@ -1,0 +1,301 @@
+<!-- public/user-dashboard.html -->
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard User</title>
+
+    <style>
+        :root {
+            --primary-color: #485C91;
+            --danger-color: #dc3545;
+            --light-color: #ffffff;
+            --dark-color: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: var(--dark-color);
+        }
+
+        /* ================= NAVBAR ================= */
+        .navbar {
+            background: white;
+            padding: 16px 32px;
+            min-height: 70px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            background-color: var(--primary-color);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .brand-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark-color);
+            padding: 10px 18px;
+            border-radius: 6px;
+            transition: 0.3s ease;
+        }
+
+        .nav-menu a.active,
+        .nav-menu a:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            background-color: var(--primary-color);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .user-name {
+            font-weight: bold;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* ================= CONTENT ================= */
+        .main-content {
+            padding: 30px;
+            max-width: 1000px;
+            margin: 20px auto;
+        }
+
+        #content {
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        #content h2 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        #content p {
+            margin-bottom: 25px;
+            color: #555;
+        }
+
+        /* ================= BUTTON GENERATE ================= */
+        .generate-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .btn-generate {
+            background: linear-gradient(135deg, #485C91, #5f74b8);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 15px rgba(72, 92, 145, 0.35);
+            transition: all 0.25s ease;
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(72, 92, 145, 0.45);
+        }
+
+        .btn-generate:active {
+            transform: scale(0.97);
+        }
+
+        /* ================= API KEY DISPLAY ================= */
+        .api-key-display {
+            background: #f8f9fa;
+            padding: 16px;
+            border: 1px dashed #ccc;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .api-key-text {
+            flex: 1;
+            word-break: break-all;
+            color: #333;
+        }
+
+        .copy-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 14px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .copy-btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo">AP</span>
+            <span class="brand-name">Aplikasi Laboratorium</span>
+        </div>
+
+        <ul class="nav-menu">
+            <li><a href="user-dashboard.html" class="active">Generate API Key</a></li>
+            <li><a href="alat-user.html">Data Alat</a></li>
+            <li><a href="bahan-user.html">Data Bahan</a></li>
+        </ul>
+
+        <div class="nav-user">
+            <span class="user-avatar">U</span>
+            <span class="user-name">User</span>
+            <button class="btn-danger" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <main class="main-content">
+        <div id="content">
+            <h2>🔑 Generate API Key</h2>
+            <p>Klik tombol di bawah untuk membuat API Key yang digunakan mengakses data laboratorium.</p>
+
+            <div class="generate-wrapper">
+                <button class="btn-generate" onclick="generateApiKey()">
+                    ⚡ Generate API Key
+                </button>
+            </div>
+
+            <div class="api-key-display">
+                <span class="api-key-text" id="apiKeyDisplay">API Key muncul di sini</span>
+                <button class="copy-btn" onclick="copyApiKey()">📋 Copy</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function logout() {
+            localStorage.removeItem('role');
+            window.location.href = 'login-user.html';
+        }
+
+        async function generateApiKey() {
+            try {
+                const username = localStorage.getItem('username'); // ❗ Ambil username dari localStorage
+
+                if (!username) {
+                    alert('Anda belum login!');
+                    window.location.href = 'login-user.html';
+                    return;
+                }
+
+                const res = await fetch('http://localhost:3000/auth/generate-api-key', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username }) // ❗ Kirim username ke backend
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    document.getElementById('apiKeyDisplay').textContent = data.api_key;
+                    alert('✅ API Key berhasil di-generate!');
+                } else {
+                    alert('❌ ' + data.error);
+                }
+            } catch (err) {
+                alert('🌐 Error: ' + err.message);
+            }
+        }
+        function copyApiKey() {
+            const apiKey = document.getElementById('apiKeyDisplay').textContent;
+
+            if (apiKey === 'API Key muncul di sini') {
+                alert('⚠️ Belum ada API Key!');
+                return;
+            }
+
+            navigator.clipboard.writeText(apiKey).then(() => {
+                alert('📋 API Key berhasil disalin!');
+            });
+        }
+    </script>
+
+</body>
+
+</html>

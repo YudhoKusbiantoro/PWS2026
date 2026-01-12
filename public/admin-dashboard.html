@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin</title>
+
+    <style>
+        :root {
+            --primary: #485C91;
+            --danger: #dc3545;
+            --bg: #f8f9fa;
+            --dark: #333;
+            --card-bg: #fff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --border: 1px solid #e9ecef;
+            --hover: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            padding: 15px 30px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, .1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-brand {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .brand-name {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 18px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .nav-menu a.active {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .nav-menu a:hover:not(.active) {
+            background: #e9ecef;
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* ===== BUTTON ===== */
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, #485C91, #3a4c7a);
+            color: #fff;
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ===== CONTENT ===== */
+        .main-content {
+            padding: 30px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        #content {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        /* ===== SECTION HEADER ===== */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        .section-header i {
+            font-size: 24px;
+        }
+
+        /* ===== TABLE ===== */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .data-table th {
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .data-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #dee2e6;
+            vertical-align: middle;
+        }
+
+        .data-table tr:hover {
+            background: var(--hover);
+        }
+
+        .data-table .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .data-table .action-buttons button {
+            padding: 6px 12px;
+            font-size: 13px;
+            border-radius: 4px;
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            width: 400px;
+            max-width: 90%;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .form-row {
+            margin-bottom: 15px;
+        }
+
+        .form-row label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        .form-row input,
+        .form-row select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border 0.2s ease;
+        }
+
+        .form-row input:focus,
+        .form-row select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(72, 92, 145, 0.1);
+        }
+
+        /* ===== ADD BUTTON WRAPPER ===== */
+        .add-alat-wrapper {
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo">AP</span>
+            <span class="brand-name">Aplikasi Laboratorium</span>
+        </div>
+
+        <ul class="nav-menu">
+            <li><a href="#" class="active" onclick="loadContent('dashboard')">📊 Dashboard</a></li>
+            <li><a href="#" onclick="loadContent('user')">👥 User</a></li>
+            <li><a href="#" onclick="loadContent('alat')">🧪 Alat</a></li>
+            <li><a href="#" onclick="loadContent('bahan')">🧪 Bahan</a></li>
+        </ul>
+
+        <div class="nav-user">
+            <span class="user-avatar">Y</span>
+            <span>Admin</span>
+            <button class="btn btn-danger" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div id="content"></div>
+    </main>
+
+    <!-- Modal Tambah/Edit Alat -->
+    <div id="alatModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="document.getElementById('alatModal').style.display='none'">&times;</span>
+            <h3 id="modalTitle">Tambah Alat</h3>
+            <div class="form-row">
+                <label>Nama Alat</label>
+                <input type="text" id="namaAlat" placeholder="Nama Alat" required />
+            </div>
+            <div class="form-row">
+                <label>Jumlah</label>
+                <input type="number" id="jumlahAlat" placeholder="Jumlah" required />
+            </div>
+            <div class="form-row">
+                <label>Tanggal Kalibrasi</label>
+                <input type="date" id="tanggalKalibrasi" />
+            </div>
+            <div class="form-row">
+                <label>Masa Kalibrasi</label>
+                <div style="display: flex; gap: 5px; align-items: center;">
+                    <input type="number" id="masaKalibrasiAngka" placeholder="Masa" min="0" step="1" required />
+                    <select id="masaKalibrasiSatuan">
+                        <option value="hari">Hari</option>
+                        <option value="minggu">Minggu</option>
+                        <option value="bulan">Bulan</option>
+                        <option value="tahun">Tahun</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <label>Kondisi</label>
+                <select id="kondisiAlat">
+                    <option value="Baik">Baik</option>
+                    <option value="Rusak">Rusak</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="saveAlat()">Simpan</button>
+        </div>
+    </div>
+
+    <!-- Modal Tambah/Edit Bahan -->
+    <div id="bahanModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="document.getElementById('bahanModal').style.display='none'">&times;</span>
+            <h3 id="bahanModalTitle">Tambah Bahan</h3>
+            <div class="form-row">
+                <label>Nama Bahan</label>
+                <input type="text" id="namaBahan" placeholder="Nama Bahan" required />
+            </div>
+            <div class="form-row">
+                <label>Volume</label>
+                <input type="text" id="volumeBahan" placeholder="Contoh: 500 ml, 2 L, 1.5 kg" required />
+            </div>
+            <div class="form-row">
+                <label>Expired</label>
+                <input type="date" id="expiredBahan" />
+            </div>
+            <div class="form-row">
+                <label>Kondisi</label>
+                <select id="kondisiBahan">
+                    <option value="Baik">Baik</option>
+                    <option value="Expired">Expired</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="saveBahan()">Simpan</button>
+        </div>
+    </div>
+
+    <script>
+        let currentAlatId = null;
+        let currentBahanId = null;
+
+        function logout() {
+            localStorage.removeItem('adminToken');
+            localStorage.removeItem('adminRole');
+            window.location.href = 'login.html';
+        }
+
+        function setActiveNav(page) {
+            document.querySelectorAll('.nav-menu a').forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('onclick').includes(page)) a.classList.add('active');
+            });
+        }
+
+        function loadContent(type) {
+            const c = document.getElementById('content');
+            let h = '';
+            switch (type) {
+                case 'dashboard':
+                    h = `<div class="card"><h2>📊 Dashboard Admin</h2><p>Selamat datang, Admin!</p></div>`; break;
+                case 'user':
+                    h = `<div id="userList">Loading...</div>`; break;
+                case 'alat':
+                    h = `
+<div id="alatList">Loading...</div>
+`; break;
+                case 'bahan':
+                    h = `
+<div id="bahanList">Loading...</div>
+`; break;
+            }
+            c.innerHTML = h;
+            setActiveNav(type);
+            if (type === 'user') loadUsers();
+            if (type === 'alat') loadAlat();
+            if (type === 'bahan') loadBahan();
+        }
+
+        // === ALAT FUNCTIONS ===
+        function toggleAlatModal() {
+            document.getElementById('alatModal').style.display = 'flex';
+            document.getElementById('modalTitle').textContent = 'Tambah Alat';
+            currentAlatId = null;
+            document.getElementById('namaAlat').value = '';
+            document.getElementById('jumlahAlat').value = '';
+            document.getElementById('tanggalKalibrasi').value = '';
+            document.getElementById('masaKalibrasiAngka').value = '';
+            document.getElementById('masaKalibrasiSatuan').value = 'hari';
+            document.getElementById('kondisiAlat').value = 'Baik';
+        }
+
+        async function saveAlat() {
+            const nama = document.getElementById('namaAlat').value;
+            const jumlah = document.getElementById('jumlahAlat').value;
+            const tanggalKalibrasi = document.getElementById('tanggalKalibrasi').value;
+            const masaKalibrasiAngka = document.getElementById('masaKalibrasiAngka').value;
+            const masaKalibrasiSatuan = document.getElementById('masaKalibrasiSatuan').value;
+            const kondisi = document.getElementById('kondisiAlat').value;
+
+            if (!nama || !jumlah || !masaKalibrasiAngka) {
+                alert('Isi Nama Alat, Jumlah, dan Masa Kalibrasi!');
+                return;
+            }
+
+            let masaKalibrasiHari = parseInt(masaKalibrasiAngka);
+            switch (masaKalibrasiSatuan) {
+                case 'minggu': masaKalibrasiHari *= 7; break;
+                case 'bulan': masaKalibrasiHari *= 30; break;
+                case 'tahun': masaKalibrasiHari *= 365; break;
+                default: masaKalibrasiHari = parseInt(masaKalibrasiAngka);
+            }
+
+            const token = localStorage.getItem('token');
+            const url = currentAlatId
+                ? `http://localhost:3000/admin/alat/${currentAlatId}`
+                : 'http://localhost:3000/admin/alat';
+            const method = currentAlatId ? 'PUT' : 'POST';
+
+            try {
+                const res = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-api-key': token
+                    },
+                    body: JSON.stringify({
+                        nama,
+                        jumlah: parseInt(jumlah),
+                        tanggal_kalibrasi: tanggalKalibrasi || null,
+                        masa_kalibrasi: masaKalibrasiHari,
+                        kondisi
+                    })
+                });
+
+                if (res.ok) {
+                    alert(currentAlatId ? 'Alat diperbarui!' : 'Alat ditambahkan!');
+                    document.getElementById('alatModal').style.display = 'none';
+                    loadAlat();
+                } else {
+                    const err = await res.json();
+                    alert(err.error || 'Gagal menyimpan alat');
+                }
+            } catch (err) {
+                alert('Error: ' + err.message);
+            }
+        }
+
+        function editAlat(id) {
+            currentAlatId = id;
+            document.getElementById('alatModal').style.display = 'flex';
+            document.getElementById('modalTitle').textContent = 'Edit Alat';
+
+            const row = document.querySelector(`tr[data-id="${id}"]`);
+            if (!row) return;
+
+            const nama = row.cells[0].textContent;
+            const jumlah = row.cells[1].textContent;
+            const masaText = row.cells[3].textContent;
+            const kondisi = row.cells[4].textContent;
+            const tglAsli = row.getAttribute('data-tanggal_kalibrasi') || '';
+
+            document.getElementById('namaAlat').value = nama;
+            document.getElementById('jumlahAlat').value = jumlah;
+            document.getElementById('tanggalKalibrasi').value = tglAsli;
+            document.getElementById('kondisiAlat').value = kondisi;
+
+            let angka = 0, satuan = 'hari';
+            if (masaText !== '-') {
+                const text = masaText.trim();
+                if (text.includes('tahun')) { angka = parseInt(text); satuan = 'tahun'; }
+                else if (text.includes('bulan')) { angka = parseInt(text); satuan = 'bulan'; }
+                else if (text.includes('minggu')) { angka = parseInt(text); satuan = 'minggu'; }
+                else { angka = parseInt(text); satuan = 'hari'; }
+            }
+            document.getElementById('masaKalibrasiAngka').value = angka;
+            document.getElementById('masaKalibrasiSatuan').value = satuan;
+        }
+
+        async function deleteAlat(id) {
+            if (!confirm('Yakin hapus alat ini?')) return;
+
+            const token = localStorage.getItem('token');
+
+            try {
+                const res = await fetch(`http://localhost:3000/admin/alat/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'x-api-key': token }
+                });
+
+                if (res.ok) {
+                    alert('Alat berhasil dihapus!');
+                    loadAlat();
+                } else {
+                    const err = await res.json();
+                    alert(err.error || 'Gagal menghapus alat');
+                }
+            } catch (err) {
+                alert('Error: ' + err.message);
+            }
+        }
+
+        // === BAHAN FUNCTIONS ===
+        function toggleBahanModal() {
+            document.getElementById('bahanModal').style.display = 'flex';
+            document.getElementById('bahanModalTitle').textContent = 'Tambah Bahan';
+            currentBahanId = null;
+            document.getElementById('namaBahan').value = '';
+            document.getElementById('volumeBahan').value = '';
+            document.getElementById('expiredBahan').value = '';
+            document.getElementById('kondisiBahan').value = 'Baik';
+        }
+
+        function editBahan(id) {
+            currentBahanId = id;
+            document.getElementById('bahanModal').style.display = 'flex';
+            document.getElementById('bahanModalTitle').textContent = 'Edit Bahan';
+
+            const row = document.querySelector(`tr[data-id="${id}"]`);
+            if (!row) return;
+
+            const nama = row.cells[0].textContent;
+            const volume = row.cells[1].textContent;
+            const expiredISO = row.getAttribute('data-expired') || '';
+            const kondisi = row.cells[3].textContent;
+
+            document.getElementById('namaBahan').value = nama;
+            document.getElementById('volumeBahan').value = volume;
+            document.getElementById('expiredBahan').value = expiredISO;
+            document.getElementById('kondisiBahan').value = kondisi;
+        }
+
+        async function saveBahan() {
+            const nama = document.getElementById('namaBahan').value;
+            const volume = document.getElementById('volumeBahan').value;
+            const expired = document.getElementById('expiredBahan').value;
+            const kondisi = document.getElementById('kondisiBahan').value;
+
+            if (!nama || !volume) {
+                alert('Isi Nama Bahan dan Volume!');
+                return;
+            }
+
+            const token = localStorage.getItem('token');
+            const url = currentBahanId
+                ? `http://localhost:3000/admin/bahan/${currentBahanId}`
+                : 'http://localhost:3000/admin/bahan';
+            const method = currentBahanId ? 'PUT' : 'POST';
+
+            try {
+                const res = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-api-key': token
+                    },
+                    body: JSON.stringify({
+                        nama,
+                        volume,
+                        expired: expired || null,
+                        kondisi
+                    })
+                });
+
+                if (res.ok) {
+                    alert(currentBahanId ? 'Bahan diperbarui!' : 'Bahan ditambahkan!');
+                    document.getElementById('bahanModal').style.display = 'none';
+                    loadBahan();
+                } else {
+                    const err = await res.json();
+                    alert(err.error || 'Gagal menyimpan bahan');
+                }
+            } catch (err) {
+                alert('Error: ' + err.message);
+            }
+        }
+
+        async function deleteBahan(id) {
+            if (!confirm('Yakin hapus bahan ini?')) return;
+
+            const token = localStorage.getItem('token');
+
+            try {
+                const res = await fetch(`http://localhost:3000/admin/bahan/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'x-api-key': token }
+                });
+
+                if (res.ok) {
+                    alert('Bahan berhasil dihapus!');
+                    loadBahan();
+                } else {
+                    const err = await res.json();
+                    alert(err.error || 'Gagal menghapus bahan');
+                }
+            } catch (err) {
+                alert('Error: ' + err.message);
+            }
+        }
+
+        /* ===== API FUNCTIONS ===== */
+        async function loadUsers() {
+            const r = await fetch('http://localhost:3000/admin/users', { headers: { 'x-api-key': localStorage.getItem('token') } });
+            const d = await r.json();
+            userList.innerHTML = `
+        <div class="card">
+            <div class="section-header"><i>👥</i> Kelola User</div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Dibuat</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${d.map(u => `
+                    <tr>
+                        <td>${u.username}</td>
+                        <td>${u.role}</td>
+                        <td>${new Date(u.created_at).toLocaleDateString('id-ID')}</td>
+                        <td class="action-buttons">
+                            <button class="btn btn-danger" onclick="deleteUser(${u.id})">Hapus</button>
+                        </td>
+                    </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        </div>`;
+        }
+
+        async function loadAlat() {
+            const r = await fetch('http://localhost:3000/admin/alat', { headers: { 'x-api-key': localStorage.getItem('token') } });
+            const d = await r.json();
+            alatList.innerHTML = `
+        <div class="card">
+            <div class="section-header"><i>🧪</i> Kelola Alat</div>
+            <div class="add-alat-wrapper">
+                <button class="btn btn-add" onclick="toggleAlatModal()">➕ Tambah Alat</button>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Nama</th>
+                        <th>Jumlah</th>
+                        <th>Tgl Kalibrasi</th>
+                        <th>Masa Kalibrasi</th>
+                        <th>Kondisi</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${d.map(a => `
+                    <tr data-id="${a.id}" data-tanggal_kalibrasi="${a.tanggal_kalibrasi ? new Date(a.tanggal_kalibrasi).toISOString().split('T')[0] : ''}">
+                        <td>${a.nama}</td>
+                        <td>${a.jumlah}</td>
+                        <td>${a.tanggal_kalibrasi ? new Date(a.tanggal_kalibrasi).toLocaleDateString('id-ID') : '-'}</td>
+                        <td>${a.masa_kalibrasi ? formatMasa(a.masa_kalibrasi) : '-'}</td>
+                        <td>${a.kondisi}</td>
+                        <td class="action-buttons">
+                            <button class="btn btn-primary" onclick="editAlat(${a.id})">Edit</button>
+                            <button class="btn btn-danger" onclick="deleteAlat(${a.id})">Hapus</button>
+                        </td>
+                    </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        </div>`;
+        }
+
+        function formatMasa(hari) {
+            if (hari >= 365) return Math.floor(hari / 365) + ' tahun';
+            if (hari >= 30) return Math.floor(hari / 30) + ' bulan';
+            if (hari >= 7) return Math.floor(hari / 7) + ' minggu';
+            return hari + ' hari';
+        }
+
+        async function loadBahan() {
+            const r = await fetch('http://localhost:3000/admin/bahan', { headers: { 'x-api-key': localStorage.getItem('token') } });
+            const d = await r.json();
+
+            function toISODate(dateStr) {
+                if (!dateStr) return '';
+                const d = new Date(dateStr);
+                if (isNaN(d.getTime())) return '';
+                return d.toISOString().split('T')[0];
+            }
+
+            bahanList.innerHTML = `
+        <div class="card">
+            <div class="section-header"><i>🧪</i> Kelola Bahan</div>
+            <div class="add-alat-wrapper">
+                <button class="btn btn-add" onclick="toggleBahanModal()">➕ Tambah Bahan</button>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Nama</th>
+                        <th>Volume</th>
+                        <th>Expired</th>
+                        <th>Kondisi</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${d.map(b => {
+                const isoExpired = toISODate(b.expired);
+                const displayExpired = b.expired ? new Date(b.expired).toLocaleDateString('id-ID') : '-';
+                return `
+                    <tr data-id="${b.id}" data-expired="${isoExpired}">
+                        <td>${b.nama}</td>
+                        <td>${b.volume}</td>
+                        <td>${displayExpired}</td>
+                        <td>${b.kondisi}</td>
+                        <td class="action-buttons">
+                            <button class="btn btn-primary" onclick="editBahan(${b.id})">Edit</button>
+                            <button class="btn btn-danger" onclick="deleteBahan(${b.id})">Hapus</button>
+                        </td>
+                    </tr>
+                    `;
+            }).join('')}
+                </tbody>
+            </table>
+        </div>`;
+        }
+
+        async function resetApiKey(id) {
+            await fetch(`http://localhost:3000/admin/users/${id}/reset-api-key`, {
+                method: 'POST',
+                headers: { 'x-api-key': localStorage.getItem('token') }
+            });
+            loadUsers();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => loadContent('dashboard'));
+    </script>
+
+</body>
+
+</html>
